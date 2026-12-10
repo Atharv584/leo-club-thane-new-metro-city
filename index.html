@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leo Club of Thane New Metro City — Create. Connect. Contribute.</title>
+  <meta name="description" content="Official website of the Leo Club of Thane New Metro City. Leoistic Year 2026–27: youth leadership, community service, and impactful initiatives across Thane." />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <!-- Google Fonts: Montserrat for Headings, Plus Jakarta Sans for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              DEFAULT: '#173B70',
+              dark: '#0F284D',
+              light: '#235296',
+              tint: '#F3F6FB'
+            },
+            gold: {
+              DEFAULT: '#C5A66B',
+              light: '#D8BF8E',
+              dark: '#A8894F',
+              tint: '#FAF7F0'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-[#101828] font-body antialiased selection:bg-[#C5A66B] selection:text-[#0F284D] overflow-x-hidden">
+
+  <!-- Subtle Fixed Film-Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fluid Island Floating Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex justify-center px-4 pt-5 pointer-events-none">
+    <nav class="fluid-island pointer-events-auto flex items-center justify-between gap-4 md:gap-8 px-3 py-2 md:px-4 md:py-2.5 rounded-full bg-white/90 backdrop-blur-2xl ring-1 ring-[#173B70]/15 shadow-[0_16px_40px_-10px_rgba(15,40,77,0.25)] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
+      <a href="#top" class="flex items-center gap-3 pl-1 pr-2 group">
+        <div class="w-9 h-9 md:w-10 md:h-10 rounded-full overflow-hidden ring-2 ring-[#C5A66B]/60 bg-[#0F284D] flex-shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105">
+          <img src="assets/images/logo.png" alt="Leo Club of Thane New Metro City Logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-xs md:text-sm tracking-tight text-[#173B70] leading-none">THANE NEW METRO CITY</span>
+          <span class="text-[10px] tracking-[0.18em] uppercase text-[#C5A66B] font-bold mt-0.5">Leo Club</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#173B70]/80">
+        <a href="#about" class="hover:text-[#173B70] transition-colors duration-300">About</a>
+        <a href="#events" class="hover:text-[#173B70] transition-colors duration-300">Events</a>
+        <a href="#join" class="hover:text-[#173B70] transition-colors duration-300">Connect</a>
+      </div>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <a href="#events" class="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#173B70] text-white pl-4 pr-1.5 py-1.5 text-xs font-heading font-semibold tracking-wide group transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0F284D] active:scale-[0.98]">
+          <span>Explore Events</span>
+          <span class="w-7 h-7 rounded-full bg-[#C5A66B] text-[#0F284D] flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </a>
+
+        <button id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden relative w-10 h-10 rounded-full bg-[#173B70]/8 hover:bg-[#173B70]/15 flex items-center justify-center transition-colors duration-300">
+          <span class="hamburger-line line-1"></span>
+          <span class="hamburger-line line-2"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-Screen Glass Menu Overlay (Mobile) -->
+  <div id="mobileMenu" class="fixed inset-0 z-30 bg-[#0F284D]/95 backdrop-blur-3xl flex flex-col justify-center px-8 opacity-0 pointer-events-none transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+    <div class="max-w-md mx-auto w-full space-y-6">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#C5A66B] font-semibold">Navigation</p>
+      <nav class="flex flex-col space-y-4">
+        <a href="#about" class="mobile-nav-link font-heading text-3xl font-bold text-white translate-y-10 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] delay-75">About the Club</a>
+        <a href="#events" class="mobile-nav-link font-heading text-3xl font-bold text-white translate-y-10 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] delay-150">Events 2026–27</a>
+        <a href="#join" class="mobile-nav-link font-heading text-3xl font-bold text-white translate-y-10 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] delay-200">Connect With Us</a>
+      </nav>
+      <div class="pt-8 border-t border-white/15">
+        <p class="text-xs text-white/70 tracking-wide">Leoistic Year 2026–27 &bull; Create. Connect. Contribute.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION: Deep Royal Blue Architectural Grid -->
+  <main id="top">
+    <section class="relative min-h-[100dvh] bg-grid-royal text-white flex items-center pt-28 pb-20 md:pt-32 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center relative z-10">
+
+        <!-- Left Column: Editorial Typography -->
+        <div class="lg:col-span-7 space-y-7 reveal-on-scroll">
+          <div class="inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 bg-white/10 ring-1 ring-[#C5A66B]/40 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-[#C5A66B]"></span>
+            <span class="text-[11px] font-heading font-semibold uppercase tracking-[0.22em] text-[#C5A66B]">Leoistic Year 2026–27</span>
+          </div>
+
+          <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.06] tracking-[-0.03em] text-white">
+            Create. Connect. <br class="hidden sm:block" />
+            <span class="text-[#C5A66B]">Contribute.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed">
+            The <strong class="font-semibold text-white">Leo Club of Thane New Metro City</strong> unites driven young leaders to serve our community, champion environmental action, and inspire meaningful change across Thane.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- Button-in-Button Primary CTA -->
+            <a href="#events" class="group inline-flex items-center gap-4 rounded-full bg-[#C5A66B] text-[#0F284D] pl-6 pr-2 py-2 text-sm font-heading font-bold tracking-wide shadow-[0_14px_34px_-8px_rgba(197,166,107,0.45)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#D8BF8E] active:scale-[0.98]">
+              <span>View Club Events</span>
+              <span class="w-9 h-9 rounded-full bg-[#0F284D] text-white flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:scale-105">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+              </span>
+            </a>
+
+            <a href="#about" class="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-heading font-semibold text-white ring-1 ring-white/25 hover:bg-white/10 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+              <span>Our Mission</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg">
+            <div>
+              <p class="font-heading font-bold text-2xl sm:text-3xl text-white">Youth-Led</p>
+              <p class="text-xs text-white/65 mt-1">Community Impact</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-2xl sm:text-3xl text-[#C5A66B]">2026–27</p>
+              <p class="text-xs text-white/65 mt-1">Leoistic Term</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-2xl sm:text-3xl text-white">Thane</p>
+              <p class="text-xs text-white/65 mt-1">New Metro City</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Large Unboxed Club Logo -->
+        <div class="lg:col-span-5 flex justify-center items-center reveal-on-scroll" style="transition-delay: 120ms;">
+          <div class="relative flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-[#C5A66B]/20 blur-3xl scale-110 pointer-events-none"></div>
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[24rem] lg:h-[24rem] rounded-full p-2 bg-gradient-to-br from-[#C5A66B] via-[#C5A66B]/40 to-transparent shadow-[0_25px_70px_rgba(0,0,0,0.5)]">
+              <div class="w-full h-full rounded-full overflow-hidden bg-[#0a0a0a]">
+                <img src="assets/images/logo.png" alt="Leo Club of Thane New Metro City Official Crest" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="bg-[#C5A66B] text-[#0F284D] py-3.5 overflow-hidden border-y border-[#A8894F]/30">
+      <div class="marquee-track font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.22em] items-center gap-8">
+        <span class="px-4">Create &bull; Connect &bull; Contribute</span>
+        <span class="px-4">Leo Club of Thane New Metro City</span>
+        <span class="px-4">Leoistic Year 2026–27</span>
+        <span class="px-4">Youth Leadership &amp; Service</span>
+        <span class="px-4">Create &bull; Connect &bull; Contribute</span>
+        <span class="px-4">Leo Club of Thane New Metro City</span>
+        <span class="px-4">Leoistic Year 2026–27</span>
+        <span class="px-4">Youth Leadership &amp; Service</span>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION: Dotted Architectural Background -->
+    <section id="about" class="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-dots-light">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#173B70]/10 text-[10px] font-heading font-semibold uppercase tracking-[0.2em] text-[#173B70] mb-5">
+              Who We Are
+            </span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-[#173B70] leading-tight">
+              Youth-led service rooted in purpose and action.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 reveal-on-scroll" style="transition-delay: 100ms;">
+            <div class="double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem]">
+              <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] p-7 sm:p-10 shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+                <p class="text-base sm:text-lg text-[#344054] leading-relaxed mb-6">
+                  As a proud youth wing of Lions Clubs International, the <strong class="text-[#173B70] font-semibold">Leo Club of Thane New Metro City</strong> brings together passionate young individuals committed to making a tangible difference.
+                </p>
+                <p class="text-sm sm:text-base text-[#475467] leading-relaxed">
+                  From environmental treks and seed plantation drives at Yogi Hills to mega medical camps, district council meets, and honouring educators, every initiative in our 2026–27 term reflects our motto: <span class="text-[#173B70] font-semibold">Create. Connect. Contribute.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS SHOWCASE: Asymmetrical Bento with Interactive Filters -->
+    <section id="events" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 bg-dots-light">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#173B70]/10 text-[10px] font-heading font-semibold uppercase tracking-[0.2em] text-[#173B70] mb-4">
+              Leoistic Year 2026–27
+            </span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#173B70]">
+              Events &amp; Initiatives
+            </h2>
+          </div>
+
+          <!-- Interactive Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter events by category">
+            <button type="button" class="filter-pill active rounded-full px-4 py-2 text-xs font-heading font-semibold bg-[#173B70] text-white transition-all duration-300" data-filter="all">All Events</button>
+            <button type="button" class="filter-pill rounded-full px-4 py-2 text-xs font-heading font-semibold bg-white text-[#173B70] ring-1 ring-[#173B70]/15 hover:bg-[#173B70]/5 transition-all duration-300" data-filter="leadership">Leadership &amp; Awards</button>
+            <button type="button" class="filter-pill rounded-full px-4 py-2 text-xs font-heading font-semibold bg-white text-[#173B70] ring-1 ring-[#173B70]/15 hover:bg-[#173B70]/5 transition-all duration-300" data-filter="community">Community &amp; Health</button>
+            <button type="button" class="filter-pill rounded-full px-4 py-2 text-xs font-heading font-semibold bg-white text-[#173B70] ring-1 ring-[#173B70]/15 hover:bg-[#173B70]/5 transition-all duration-300" data-filter="environment">Environment</button>
+          </div>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
+
+          <!-- Event 1: Featured Wide Card (8 cols) -->
+          <article class="event-card md:col-span-8 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="leadership">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[16/10] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image1.jpeg" data-title="Induction &amp; Installation Ceremony" data-date="18 July 2026" data-desc="Formal induction and installation ceremony marking the beginning of the Leoistic Year 2026–27.">
+                <img src="assets/images/image1.jpeg" alt="Induction & Installation Ceremony" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  18 July 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-heading font-bold text-xl sm:text-2xl text-[#173B70] mb-2.5">Induction &amp; Installation Ceremony</h3>
+                  <p class="text-sm sm:text-base text-[#475467] leading-relaxed">
+                    Formal induction and installation ceremony marking the beginning of the Leoistic Year 2026–27.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2: 4 cols -->
+          <article class="event-card md:col-span-4 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="environment" style="transition-delay: 80ms;">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[4/3] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image2.jpeg" data-title="Seed Plantation &amp; Trek Activity – Yogi Hills" data-date="6 September 2026" data-desc="Environmental initiative involving seed plantation and a trekking activity at Yogi Hills, Mulund.">
+                <img src="assets/images/image2.jpeg" alt="Seed Plantation & Trek Activity – Yogi Hills" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  6 September 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-heading font-bold text-lg sm:text-xl text-[#173B70] mb-2">Seed Plantation &amp; Trek Activity – Yogi Hills</h3>
+                  <p class="text-sm text-[#475467] leading-relaxed">
+                    Environmental initiative involving seed plantation and a trekking activity at Yogi Hills, Mulund.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 3: 4 cols -->
+          <article class="event-card md:col-span-4 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="leadership">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[4/3] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image3.jpeg" data-title="First Council Meet" data-date="27 September 2026" data-desc="District-level council meeting discussing club initiatives, activities, coordination and progress.">
+                <img src="assets/images/image3.jpeg" alt="First Council Meet" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  27 September 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-7 flex-1">
+                <h3 class="font-heading font-bold text-lg sm:text-xl text-[#173B70] mb-2">First Council Meet</h3>
+                <p class="text-sm text-[#475467] leading-relaxed">
+                  District-level council meeting discussing club initiatives, activities, coordination and progress.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 4: 4 cols -->
+          <article class="event-card md:col-span-4 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="community" style="transition-delay: 80ms;">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[4/3] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image4.jpeg" data-title="Paying Respects to Mahatma Gandhi Ji" data-date="3 October 2026" data-desc="Leos and Lions paid tribute to Mahatma Gandhi, commemorating his values of peace and non-violence.">
+                <img src="assets/images/image4.jpeg" alt="Paying Respects to Mahatma Gandhi Ji" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  3 October 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-7 flex-1">
+                <h3 class="font-heading font-bold text-lg sm:text-xl text-[#173B70] mb-2">Paying Respects to Mahatma Gandhi Ji</h3>
+                <p class="text-sm text-[#475467] leading-relaxed">
+                  Leos and Lions paid tribute to Mahatma Gandhi, commemorating his values of peace and non-violence.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 5: 4 cols -->
+          <article class="event-card md:col-span-4 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="community" style="transition-delay: 160ms;">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[4/3] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image5.jpeg" data-title="Mega Medical Camp Launch &amp; International Banner Patch Recognition" data-date="3 October 2026" data-desc="Participation in the launch of a mega medical camp and celebration of the Lions Club receiving the 1.5 Million International Banner Patch.">
+                <img src="assets/images/image5.jpeg" alt="Mega Medical Camp Launch & International Banner Patch Recognition" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  3 October 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-7 flex-1">
+                <h3 class="font-heading font-bold text-lg sm:text-xl text-[#173B70] mb-2">Mega Medical Camp Launch &amp; Banner Patch</h3>
+                <p class="text-sm text-[#475467] leading-relaxed">
+                  Participation in the launch of a mega medical camp and celebration of the Lions Club receiving the 1.5 Million International Banner Patch.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 6: 6 cols -->
+          <article class="event-card md:col-span-6 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="leadership">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[16/10] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image6.jpeg" data-title="Teachers' Felicitation &amp; Peace Poster Contest Award Function" data-date="4 October 2026" data-desc="Teachers were felicitated and winners of the Peace Poster Contest were recognised at Ma Niketan Ashram Auditorium.">
+                <img src="assets/images/image6.jpeg" alt="Teachers' Felicitation & Peace Poster Contest Award Function" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  4 October 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-8 flex-1">
+                <h3 class="font-heading font-bold text-xl text-[#173B70] mb-2">Teachers' Felicitation &amp; Peace Poster Contest</h3>
+                <p class="text-sm sm:text-base text-[#475467] leading-relaxed">
+                  Teachers were felicitated and winners of the Peace Poster Contest were recognised at Ma Niketan Ashram Auditorium.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 7: 6 cols -->
+          <article class="event-card md:col-span-6 double-bezel-outer bg-[#173B70]/[0.06] ring-1 ring-[#173B70]/10 p-1.5 rounded-[2rem] reveal-on-scroll" data-category="leadership" style="transition-delay: 80ms;">
+            <div class="double-bezel-inner bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden h-full flex flex-col shadow-[0_20px_50px_-15px_rgba(23,59,112,0.1)]">
+              <button type="button" class="event-photo-trigger relative aspect-[16/10] w-full overflow-hidden bg-[#0F284D] group cursor-zoom-in" data-img="assets/images/image7.jpeg" data-title="Teachers' Felicitation &amp; Peace Poster Finale" data-date="6 December 2026" data-desc="Grand finale celebrating educators and young artists at the Peace Poster Finale.">
+                <img src="assets/images/image7.jpeg" alt="Teachers' Felicitation & Peace Poster Finale" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F284D]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-heading font-semibold text-[#173B70] shadow-sm">
+                  6 December 2026
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-full bg-[#C5A66B] text-[#0F284D] px-3.5 py-1.5 text-[11px] font-heading font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                  View Photo
+                </div>
+              </button>
+              <div class="p-6 sm:p-8 flex-1">
+                <h3 class="font-heading font-bold text-xl text-[#173B70] mb-2">Teachers' Felicitation &amp; Peace Poster Finale</h3>
+                <p class="text-sm sm:text-base text-[#475467] leading-relaxed">
+                  Grand finale celebrating educators and young artists at the Peace Poster Finale.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT / CTA SECTION -->
+    <section id="join" class="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-grid-royal text-white">
+      <div class="max-w-5xl mx-auto reveal-on-scroll">
+        <div class="double-bezel-outer bg-white/10 ring-1 ring-white/15 p-2 rounded-[2.5rem] backdrop-blur-md">
+          <div class="double-bezel-inner bg-[#173B70]/90 text-white rounded-[calc(2.5rem-0.5rem)] px-7 py-14 sm:px-14 sm:py-20 text-center relative overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+            <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+              <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-white/10 text-[10px] font-heading font-semibold uppercase tracking-[0.22em] text-[#C5A66B]">
+                Get Involved
+              </span>
+              <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white">
+                Ready to lead, serve, and grow with us?
+              </h2>
+              <p class="text-sm sm:text-base text-white/80 leading-relaxed">
+                Join the Leo Club of Thane New Metro City and be part of a vibrant community of young changemakers.
+              </p>
+              <div class="pt-4 flex justify-center">
+                <a href="mailto:leoclubthanenewmetrocity@gmail.com" class="group inline-flex items-center gap-4 rounded-full bg-[#C5A66B] text-[#0F284D] pl-6 pr-2 py-2 text-sm font-heading font-bold tracking-wide transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#D8BF8E] active:scale-[0.98]">
+                  <span>Connect With Us</span>
+                  <span class="w-9 h-9 rounded-full bg-[#0F284D] text-white flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:scale-105">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#173B70]/10 bg-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="assets/images/logo.png" alt="Leo Club of Thane New Metro City" class="w-9 h-9 rounded-full object-cover ring-1 ring-[#C5A66B]/40" />
+        <div>
+          <p class="font-heading font-bold text-sm text-[#173B70]">Leo Club of Thane New Metro City</p>
+          <p class="text-xs text-[#667085]">Create. Connect. Contribute.</p>
+        </div>
+      </div>
+      <p class="text-xs text-[#667085]">
+        &copy; 2026–27 Leo Club of Thane New Metro City. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR EVENT PHOTOGRAPHS -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-[#0F284D]/90 backdrop-blur-2xl flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="relative max-w-4xl w-full bg-white rounded-[2rem] p-2 shadow-2xl transform scale-95 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" id="lightboxCard">
+      <button id="lightboxClose" type="button" aria-label="Close modal" class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#173B70] flex items-center justify-center shadow-md transition-transform duration-300 hover:scale-105">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0F284D]">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[65vh] object-contain mx-auto" />
+      </div>
+      <div class="p-6 sm:p-8">
+        <span id="lightboxDate" class="inline-block text-[11px] font-heading font-semibold uppercase tracking-[0.2em] text-[#C5A66B] mb-2"></span>
+        <h3 id="lightboxTitle" class="font-heading font-bold text-xl sm:text-2xl text-[#173B70] mb-2"></h3>
+        <p id="lightboxDesc" class="text-sm sm:text-base text-[#475467] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
